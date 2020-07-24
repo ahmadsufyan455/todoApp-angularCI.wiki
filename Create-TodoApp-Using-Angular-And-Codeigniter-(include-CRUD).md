@@ -9,7 +9,7 @@ Saya sudah memecah project ini menjadi beberapa bagian supaya lebih mudah untuk 
 
 Oke let's code...
 
-# Bagian 1 membuat front end
+# Bagian 1 membuat front end (angular)
 
 Untuk membuat front end kita mulai dari membuat beberapa halaman/component pada angular kemudian membuat tampilan atau UI desainnya.
 
@@ -416,3 +416,335 @@ export class TodoComponent implements OnInit {
 Fungsi `buatKegiatan()` berfungsi untuk menampilkan dialog tambah-data yang sudah kita buat, sehingga tampilannya menjadi seperti ini.
 
 ![todo](https://lh3.googleusercontent.com/B3ex23EYPu_Kpi7KO82FCBqdT9fE8QwYQmrs3BwWddAyIcqmAMclGuY0fdszH5QvHGo3yka2aHlwlBWGxyiL7YzpgC4ch2tKbr-0NaPDkDd-sZ4PRgWaFQ6_WbAKjtHE93pTOklXi40jq0YD7W6aRLiom_Ji3OZaEcCyVOksLx9M9aNER5KDwb75eE3IFQh9y_TMjrkMSD-rQfGfKqc6WM3aF4AKLgGgA3PHjbivmGCqD_StBDNmWkFUAbpt9BtYxtd7ZqYbrhoJzyUKK1hU45ZKbxWmBS_yBePPanlJEXM5aSHqd5tqgcEwPFsZUJp50rDvOe5ptcN8JnCEeo5jXYJmK7XNuLzQVKqhPdEUDB3E4qRKy4omLpl-QR2XTGuLVWnispYGTdKjvGItPFJCB0HFIVp-oYabP9v9uU7jNfU4CWyg53ylYn96swbdwzguyedb-inBD7HDRkDUqIyq-XkmCyrP2iLPvXRPePVY0QG0EtLfQ9DDxRWOTly-gMCxxMfogiaaX4ZaON_cHozopj2ahRnNWzYqHTLv_50TZx1QPCzFjwlp3YkOJ4Cx8XzliiRv4U5zT2tqNHoJRAJAtHb4X_H3dXBDBIN6oeYpzvgBNpZeF450qEELu-gMqkowtch6sgUOJVnkdLkRZseKeT-U9ykfVhIYxrbgH3M5LatdLYtNCQ-jFR0Uq5NTqw=w1344-h574-no?authuser=0)
+
+# Bagian 2 membuat back end (codeigniter 4)
+
+Pada bagian yang kedua ini saya akan membuat bagian back end dari aplikasi yang akan memuat CRUD. Saya akan menggunakan codeigniter 4 sebagai back end. Oke let's cekidot..
+
+### 5. Install codeigniter 4
+
+Pertama download dulu coigniter 4 di https://codeigniter.com/download
+
+Kemudian extract hasil download tersebut dan ganti nama foldernya menjadi `ci4_restApi`
+
+Silahkan buka project rest api tersebut ke dalam kode editor favorit kalian. Untuk menjalankan project codeigniter, masuk dulu ke folder projectnya lalu klik kanan open terminal or cmd dan ketikkan perintah `php spark serve`
+
+Jangan lupa untuk mengganti **CI_ENVIRONMENT = production** menjadi **CI_ENVIRONMENT = development** pada file `.env` (jika namanya env ubah menjadi .env)
+
+Untuk lebih jelasnya saya pernah membuat video instalasi, bisa diliat pada [Cara Install Codeigniter 4](https://www.youtube.com/watch?v=BX2Hex9yQoQ&t)
+
+### 6. Koneksi ke database
+
+Sebelumnya silahkan buat databasenya terlebih dahulu, disini saya membuat database dengan nama `rest_ci4` lalu di dalamnya saya buat sebuah tabel dengan nama `todo` yang memiliki 4 kolom(id[auto increment], judul, deskripsi, jadwal_selesai) jangan lupa juga untuk isi datanya.
+
+![todo](https://lh3.googleusercontent.com/W5BJXyVwPtKe9AFTWK9EIWH67Xu7XhoynRWhPPevfj5vHVP8lf5xn5WtgPslIQF766Wn5QKjVGrMPW2A0_EiB-tc81vo1WtXAzs5Gjo8DaRBjH4Tr__MpIeMXLSQIorCVnqbnD7A9jiS-4uTbGPA4pM0LSMvs5f42r9sYrI8FgcpXskscm3bNHjYa_PZRZEfDZrkcTS4Nhu1OiA_GygAgq7L_IuDfou9KAjCWCyBNfMj85GFZJQQPI0JNfKnKxFcIw4ae0O666MLrIDk8U8SbnH8emYv7wGvvSt72pz68PCKKm6v7ainQRFK9jcm-91-_n5G5QP0gj7xmIv72qq-2FrpyoDBA4N-1C2uC7oIe-ydlqXpcZr4p2FWos5g9XVhKfzLeQT4RpatRj_QUx0DSJQ9nrPlBXjU2VpOKiJsHt1GA0TWNQCJqV8Zn1KZT8FZulf4IbPeKaNYD2QGqD6hw_Onie4fu3v2um7YGTYJwtzTQAx5y4vNrP7WGw6bFBvxHM8lknZUYLF7lbMUl_cUhQkCyzq0Hm6vOokuNabFJxRBpnEDQSzIPe1r9AaNt-MabKm__ksJyj5WT24BYRDtOsoLvi3TEaNWmXI5RTwVJ2RnuNBySCCOTRI1NDQChIQ0_KXbIlkvqHfOlN_OAGtvTaTvV7u1Co6KXmo9guR5zzXv3tLonFl0eNmGcnt88Q=w1353-h598-no?authuser=0)
+
+Kemudian buka file `.env` dan cari bagian database lalu uncomment dan sesuaikan menjadi seperti ini.
+
+```
+database.default.hostname = 127.0.0.1
+database.default.database = rest_ci4
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+```
+
+Sesuaikan nama database kalian jika berbeda.
+
+### 7. Membuat Model
+
+Pada folder `Models` silahkan buat file baru dengan nama `Mtodo.php` kemudian isi dengan kode berikut.
+
+```php
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class Mtodo extends Model
+{
+   protected $table = 'todo';
+
+   public function getTodo($id = false)
+   {
+      if ($id === false) {
+         return $this->findAll();
+      } else {
+         return $this->getWhere(['id' => $id])->getRowArray();
+      }
+   }
+}
+```
+
+Fungsi `getTodo` akan kita gunakan untuk mengambil data di dalam tabel, jika id nya kosong maka semua data akan ditampilkan, namun jika id nya ada maka akan ditampilkan data berdasarkan id.
+
+### 8. Membuat controller 
+
+Pada folder `Controllers` buat sebuah file dengan nama `Todo.php` yang akan kita jadikan sebagai controllernya. Setelah itu sesuaikan kodenya menjadi seperti berikut.
+
+```php
+<?php
+
+namespace App\Controllers;
+
+use App\Models\Mtodo;
+use CodeIgniter\RESTful\ResourceController;
+
+class Todo extends ResourceController
+{
+   protected $format = 'json';
+   protected $modelName = 'use App\Models\Mtodo';
+
+   public function __construct()
+   {
+      $this->mtodo = new Mtodo();
+   }
+
+   public function index()
+   {
+      $mtodo = $this->mtodo->getTodo();
+
+      foreach ($mtodo as $row) {
+         $mtodo_all[] = [
+            'id' => intval($row['id']),
+            'judul' => $row['judul'],
+            'deskripsi' => $row['deskripsi'],
+            'jadwal_selesai' => $row['jadwal_selesai'],
+         ];
+      }
+
+      return $this->respond($mtodo_all, 200);
+   }
+}
+```
+
+Disini kita menggunakan `ResourceController` sebagai parent dari controller yang memuat berbagai macam fungsi seperti edit, delete, dll. yang akan mempermudah kita dalam membuat CRUD.
+
+Kemudian variabel `$format` bertugas untuk mengatur format data yang ditampilkan dalam hal ini adalaj **JSON**. Saya juga membuat objek `$mtodo` agar bisa mengakses fungsi yang ada di dalam model `Mtodo.php`.
+
+### 9. Mengatur resources todo
+
+Buka file `Routes.php` kemdudian tambahkan kode berikut ini dibawah `$routes->get('/', 'Home::index');` sehingga menjadi seperti berikut.
+
+```php
+$routes->get('/', 'Home::index');
+$routes->resource('todo');
+```
+
+Kode diatas berfungsi untuk menangani resource controller.
+
+### 10. Membuat fungsi tambah data
+
+Buka file `Mtodo.php` dan tambahkan fungsi berikut ini.
+
+```php
+public function insertTodo($data)
+   {
+      $query = $this->db->table($this->table)->insert($data);
+      if ($query) {
+         return true;
+      } else {
+         return false;
+      }
+   }
+```
+
+Fungsi `insertData` berfungsi untuk melakukan insert/menambah data ke dalam database.
+
+Kemudian buka controller `Todo.php` dan tambahkan juga fungsi `create` untuk memanggil fungsi yang ada pada model sehingga bisa menambah data.
+
+```php
+public function create()
+   {
+      $judul = $this->request->getPost('judul');
+      $deskripsi = $this->request->getPost('deskripsi');
+      $jadwal_selesai = $this->request->getPost('jadwal_selesai');
+
+      $data = [
+         'judul' => $judul,
+         'deskripsi' => $deskripsi,
+         'jadwal_selesai' => $jadwal_selesai
+      ];
+
+      $simpan = $this->mtodo->insertTodo($data);
+
+      if ($simpan == true) {
+         $output = [
+            'status' => 200,
+            'message' => 'Berhasil menyimpan data',
+            'data' => ''
+         ];
+         return $this->respond($output, 200);
+      } else {
+         $output = [
+            'status' => 400,
+            'message' => 'Gagal menyimpan data',
+            'data' => ''
+         ];
+         return $this->respond($output, 400);
+      }
+   }
+```
+
+### 11. Menambahkan fungsi show dan edit
+
+Masih di controller `Todo.php` tambahkan kode berikut.
+
+```php
+public function show($id = null)
+   {
+      $mtodo = $this->mtodo->getTodo($id);
+
+      if (!empty($mtodo)) {
+         $output = [
+            'id' => intval($mtodo['id']),
+            'judul' => $mtodo['judul'],
+            'deskripsi' => $mtodo['deskripsi'],
+            'jadwal_selesai' => $mtodo['jadwal_selesai'],
+         ];
+
+         return $this->respond($output, 200);
+      } else {
+         $output = [
+            'status' => 400,
+            'message' => 'Data tidak ditemukan',
+            'data' => ''
+         ];
+
+         return $this->respond($output, 400);
+      }
+   }
+
+   public function edit($id = null)
+   {
+      $mtodo = $this->mtodo->getTodo($id);
+
+      if (!empty($mtodo)) {
+         $output = [
+            'id' => intval($mtodo['id']),
+            'judul' => $mtodo['judul'],
+            'deskripsi' => $mtodo['deskripsi'],
+            'jadwal_selesai' => $mtodo['jadwal_selesai'],
+         ];
+
+         return $this->respond($output, 200);
+      } else {
+         $output = [
+            'status' => 400,
+            'message' => 'Data tidak ditemukan',
+            'data' => ''
+         ];
+         return $this->respond($output, 400);
+      }
+   }
+```
+
+Kode diatas bergungsi untuk manampilkan detail dari data berdasarkan id.
+
+### 12. Menambah fungsi update
+
+Buka file model `Mtodo.php` kemudian tambahkan fungsi `updateTodo` untuk melakukan update pada data.
+
+```php
+public function updateTodo($data, $id)
+   {
+      return $this->db->table($this->table)->update($data, ['id' => $id]);
+   }
+```
+
+Kemudian bukan file `Todo.php` dan tambahkan fungsi `update` berikut.
+
+```php
+public function update($id = null)
+   {
+      // menangkap data dari method PUT, DELETE
+      $data = $this->request->getRawInput();
+
+      // cek data berdasarkan id
+      $mtodo = $this->mtodo->getTodo($id);
+
+      //cek todo
+      if (!empty($mtodo)) {
+         // update data
+         $updateTodo = $this->mtodo->updateTodo($data, $id);
+
+         $output = [
+            'status' => true,
+            'data' => '',
+            'message' => 'sukses melakukan update'
+         ];
+
+         return $this->respond($output, 200);
+      } else {
+         $output = [
+            'status' => false,
+            'data' => '',
+            'message' => 'gagal melakukan update'
+         ];
+
+         return $this->respond($output, 400);
+      }
+   }
+```
+
+Jangan lupa simpan hasilnya.
+
+### 13. Menambahkan fungsi delete
+
+Terakhir kita tambahkan fungsi untuk menghapus data, buka `Mtodo.php` dan tambahkan fungsi `deleteTodo` berikut.
+
+```php
+public function deleteTodo($id)
+   {
+      return $this->db->table($this->table)->delete(['id' => $id]);
+   }
+```
+
+Kemudian pada controllernya tambahkan fungsi `delete`.
+
+```php
+public function delete($id = null)
+   {
+      // cek data berdasarkan id
+      $mtodo = $this->mtodo->getTodo($id);
+
+      //cek todo
+      if (!empty($mtodo)) {
+         // delete data
+         $deleteTodo = $this->mtodo->deleteTodo($id);
+
+         $output = [
+            'status' => true,
+            'data' => '',
+            'message' => 'sukses hapus data'
+         ];
+
+         return $this->respond($output, 200);
+      } else {
+         $output = [
+            'status' => false,
+            'data' => '',
+            'message' => 'gagal hapus data'
+         ];
+
+         return $this->respond($output, 400);
+      }
+   }
+```
+
+Jangan lupa di save.
+
+### 14. Testing
+
+Untuk mengecek apakah rest api yang sudah kita buat berjalan dengan baik, kita bisa cek menggunakan aplikasi **postman**. Jika belum punya silahkan download (https://www.postman.com/downloads/) kemudian install seperti biasa.
+
+Setelah postman di install, silahkan buka.
+
+Jangan lupa untuk menjalankan server CI terlebih dahulu dengan perintah `php spark serve`.
+
+Kemudian tulisankan `localhost:8080/todo` dengan method GET, maka hasilnya akan seperti ini.
+
+![todo](https://lh3.googleusercontent.com/-flihvu0FAC_9rt1BqP85ZSSJhLK2iH4U119YORAET8XVPzppDKTxTyQkOOFXrWo4EydBFlFTP7rhOc6EEV-gsZzIwk9QLG_CcIngWwEEFOcLNuvfMIFVtx4iLSMyT0G_O47hjDrUwKe1niDsxIl_zKAwLpC-qIeUnZwuj9nCoFe9zugdd0_8SM_gnTKMbelApKUUi3qGkuCE3emZYSZgGgWxbiGDOBJzMTntX9JtR8N2YbLZAnmsilgRxtdYKcK46O-jgRzrYtogMSNbTuQD4N7nqq1NAqlDetRD3sepC-MxOMszLN1oc1pyaAVXeorlVm6zM-NZ2kO7tqYTUL6v_TzhpyTq-OOYfsZiEdc4kz-BJ3vYSdQeiuloTwv6pKzwIFisnwPn41m44HTuBXhl7Om0BfUuLUstJT98qAc-Agji7t8wpvRBaToh42ru2HWNCSv7mY1A3GTaGVYsf1cRkYuuEB8ntLkYfzZ7KS4Bv7-Y0pu9LRAzz7wwEzd3xJXCDkq9--AQtr2fI6kLXyebpLqcgVUA1NFq-9Bxzq1-etaYSKdLoEPoN6m_dAnXtJxk4HebEuaePW08wA12uBtZPhyv8JsrjM8UPwDh6OqSj1__LZIkdTCaf6TcaDXC8Rvmyub4DjO68tigwVvMjvx84xLE62V3jRLqToqTIirtwrtYmt_GPneU2H-Lc3qGw=w1026-h608-no?authuser=0)
+
+Bisa diliat bahwa data sudah bisa kita tampilkan dengan format JSON. Kita juga bisa melakukan create, update, dan delete data dengan mengganti methodnya dan sesuaikan url nya.
