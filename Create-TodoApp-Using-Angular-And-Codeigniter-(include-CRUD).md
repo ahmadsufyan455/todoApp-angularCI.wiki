@@ -748,3 +748,141 @@ Kemudian tulisankan `localhost:8080/todo` dengan method GET, maka hasilnya akan 
 ![todo](https://lh3.googleusercontent.com/-flihvu0FAC_9rt1BqP85ZSSJhLK2iH4U119YORAET8XVPzppDKTxTyQkOOFXrWo4EydBFlFTP7rhOc6EEV-gsZzIwk9QLG_CcIngWwEEFOcLNuvfMIFVtx4iLSMyT0G_O47hjDrUwKe1niDsxIl_zKAwLpC-qIeUnZwuj9nCoFe9zugdd0_8SM_gnTKMbelApKUUi3qGkuCE3emZYSZgGgWxbiGDOBJzMTntX9JtR8N2YbLZAnmsilgRxtdYKcK46O-jgRzrYtogMSNbTuQD4N7nqq1NAqlDetRD3sepC-MxOMszLN1oc1pyaAVXeorlVm6zM-NZ2kO7tqYTUL6v_TzhpyTq-OOYfsZiEdc4kz-BJ3vYSdQeiuloTwv6pKzwIFisnwPn41m44HTuBXhl7Om0BfUuLUstJT98qAc-Agji7t8wpvRBaToh42ru2HWNCSv7mY1A3GTaGVYsf1cRkYuuEB8ntLkYfzZ7KS4Bv7-Y0pu9LRAzz7wwEzd3xJXCDkq9--AQtr2fI6kLXyebpLqcgVUA1NFq-9Bxzq1-etaYSKdLoEPoN6m_dAnXtJxk4HebEuaePW08wA12uBtZPhyv8JsrjM8UPwDh6OqSj1__LZIkdTCaf6TcaDXC8Rvmyub4DjO68tigwVvMjvx84xLE62V3jRLqToqTIirtwrtYmt_GPneU2H-Lc3qGw=w1026-h608-no?authuser=0)
 
 Bisa diliat bahwa data sudah bisa kita tampilkan dengan format JSON. Kita juga bisa melakukan create, update, dan delete data dengan mengganti methodnya dan sesuaikan url nya.
+
+# Bagian 3 integrasi angular dan codeigniter
+
+Setelah sebelumnya kita sudah membuat front end angular untuk tampilan dan backend codeigniter untuk rest apinya. Sekarang kita akan melakukan integrasi atau menggabungkan keduanya sehingga menghasilkan aplikasi todo yang memuat operasi CRUD dengan data yang disimpan pada database.
+
+Oke masih semangat ? let's code again...
+
+### 15. Koneksi ke rest api
+
+Sekarang kita akan coba untuk melakukan koneksi antara angular dengan rest api yang sudah kita buat.
+
+Karena kita masih menggunakan local server, maka perlu disediakan web server lokal dan yang akan kita gunakan adalah xampp. Oke langsung saja start xampp kalian.
+
+Kemudian pindahkan projek rest api yang sudah dibuat ke dalam folder `htdocs` di xampp kalian dan ganti namanya menjadi `rest-api` sehingga menjadi seperti ini.
+
+![todo](https://lh3.googleusercontent.com/UJd3DVFhG8BEuXPCx8qTPrWXcLzIaxOQMd6PyZEvqrBqDSnqa2lUYuWRlAJOrKW4yGHljScnSOsmq16QQCDfCRkt_5IkwifmwRPs4gT7TSShArxfMRnKANmcRYjNFlVsgtGGrTarcXIE7vgGrTmLB-GvaNoZmNp0VumKdEaA8fYMUOCQQaAkEhKoTT7zgC5b2ulTszGMeejd7GKpp7KvKwFEGfaYE3rVHbY5JNqxdk3tuCSlv21CUkqrf2B4oGT8CupfbL1e0z2FJdR_3uAVpPpveYjdpKgWSrhDjopJqX0zQrtIQ93Kmh-t7BSBKDDOA3DhJvW4f5AKe0eRaPc_LSNd9V7wR4Qo825L2PMTQJIf8RUiNy9Ilzk8j1J_9Y2E1n03116OUlCIxpq_BpeY42Yi6hWRNKCicREMJT_jXRh7vjFey9gYZZpRRxlS3moIrmn3-5Mbh_UV7jFHMyiOG-_3alS05QR6eMf1KKdvu1ILQdT2BSZzI9cKT__zVzQrJi54SHvA1PfJ9slR3LNdk29Uh7AKLu1JLU_AH1drswHm9SWD0YkGDhe_57tZDyCHcN8Epp5Qb1oUP5ENZSjU5zw7wskj7yD-fI-yyPKu8q0o81xarME_6f4J8cmzW-7NfrlEVn_tEVuh43GHlAKLv5Vvs8rOK0jF0V7UbupZIPIZ49vShM1GeSiehOseXA=w741-h341-no?authuser=0)
+
+Lalu tambahkan module http client ke dalam `app.module.ts`.
+
+```typescript
+// koneksi http
+import { HttpClientModule } from '@angular/common/http';
+..
+..
+imports: [
+    BrowserModule,
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    MaterialDesign,
+    FormsModule,
+    HttpClientModule
+  ],
+..
+..
+```
+
+Selanjutnya buat api service pada angular dengan perintah berikut.
+
+```
+ng g service api
+``
+
+Maka akan terbentuk dua file yaitu `api.service.ts` dan `api.service.spec.ts`. Di dalam file `api.service.ts` tambahkan dan sesuaikan kodenya sehingga menjadi seperti ini.
+
+```typescript
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+
+  constructor(private http: HttpClient) { }
+  apiUrl: any = 'http://localhost/rest-api/public/todo';
+
+  baca() {
+    return this.http.get(this.apiUrl);
+  }
+}
+```
+
+`apiUrl` merupakan base url dari rest api yang sudah kita buat yang di dalamnya bisa mengakses fungsi CRUD, sedangkan fungsi `baca()` merupakan sebuah fungsi yang akan kita gunakan untuk membaca data dari api.
+
+Kemudian buka file `todo.component.ts` dan tambah dan sesauikan kodenya menjadi seperti ini.
+
+```typescript
+// api service
+import { ApiService } from '../api.service'; // import apiservice
+
+@Component({
+  selector: 'app-todo',
+  templateUrl: './todo.component.html',
+  styleUrls: ['./todo.component.css']
+})
+export class TodoComponent implements OnInit {
+
+  constructor(
+    public dialog: MatDialog, //menambahkan variabel dialog
+    public api: ApiService
+  ) {
+    this.getData()
+  }
+
+  todo: any = []
+  getData() {
+    this.api.baca().subscribe(res => {
+      this.todo = res
+    })
+  }
+...
+...
+```
+
+fungsi `getData()` kita gunakan untuk mengambil atau membaca data dari api ke aplikasi angular yang kita buat.
+
+Jalankan aplikasi angular dengan perintah `ng s --o` kemudian cek konsole (f12) dan pada menu `network` kemudian `todo` dan seharusnya data sudah berhasil ditampilkan seperti berikut ini.
+
+![todo](https://lh3.googleusercontent.com/SnuwdWRdJ-tGOCvOh5fR5m6HoM9QdaTTeHwqELxG5Km9FLiynCHLbvn3cLg1e99SKyENSqG6kdKjSYSi3aEWuNVGurmmRuK2N9NGfOQ36A7ZHVdAFpf7CfZ_wfH9ZYozqD3OYUW2rWT53_eg99vn9YM4uIaG1_nfHS2fYydfxB7SUmyoqf_dm5AfZ3__RiJ6YV256ztRjSeUOALUuJGxBDR6a0DIv8naUJq2x9QUOTsTU8JgEuSN9J8YfZ83pTIQW-cMBQxuTAS7PahMg6RBHwH-3QbRpAbzCyJ0A4xuxj0ddTqknBUzv0bQ4mQUxzkRdczb_9AgSQGr0joKjlcstLvyeXDfCismbhtnTGWOV8DApBWo9uCA93b2IdElwPgvosZrIj38SMChdUNufvqvFv6yJYaXV4UZ3-g-KqjKXZ5A_4D8yYDV02Ee7bDEKklePHcM-IqMnuwg1rrei-jXlCRBddmCJoPHiid46cee9OAZl5krZA6Mddg-LL2fWeqYPU-Sc5iPBxRgc0VxlsTFMqmVPwlegGuXH_SidzWtD5mBIvpPrvmcgwm3zsAjH7MJ5H3D00EPLSf5cJuWgWWfJH_h-zOxDZJhY660_vx2Ft4gno_PGq8IZNmG_U73rjj2o18U_-dBpzhIuOFfxH7r246lBlJCEkDzU3KoPvZzrx2WkCFkHDFwfrYxObpzaw=w630-h620-no?authuser=0)
+
+### 16. Menampilkan data ke user interface
+
+Setelah front end dan backend berhasil kita integrasikan, sekarang kita tinggal menampilkan datanya ke dalam user interface yang sudah kita buat.
+
+Buka file `todo.component.html` dan sesuaikan kode yang ada menjadi seperti berikut.
+
+```html
+<div class="container">
+  <button class="btn-tambah" mat-raised-button color="primary" (click)="buatKegiatan()">Add Activities</button>
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>To Do List</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        <mat-list-item *ngFor="let item of todo">
+          <img matListAvatar src="assets/todo.png" alt="...">
+          <h3 matLine> {{item.judul}} </h3>
+          <p matLine>
+            <span> {{item.deskripsi}} </span>
+          </p>
+          <p matLine>
+            <span>Deadline : {{item.jadwal_selesai}}</span>
+          </p>
+          <button class="btn-edit" mat-raised-button color="accent">Edit</button>
+          <button class="btn-selesai" mat-raised-button color="warn">Done</button>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</div>
+```
+
+Kita melakukan perulangan di dalam list item tersebut sehingga hasilnya menjadi seperti ini.
+
+![todo](https://lh3.googleusercontent.com/p-8zzyksY1VlCEy2HSF3uFK4bqGThcVCABWJmdWre6_NbDYWMxgl_AUjk6flx3kA3ebkslnv6PsTl51y9bDyS0ELwxVk4f4gf5L0B6CcsmugPJ4ilseUrUJkJnZvwUEoJCAT5CcIBbFOchKkK0FuQn5udalJokV6tpli2I5UgkKDxOnzr0DFufRYyhy8lwBjtSb8rQBNYzRCqh7qVhqjj4EP6f1Lg9RtX6E6wr2ls16m-4GLAcVcRnK-uSK1sfRhQ68rFnER5njULagGbuCG0uOpFvOyo-Ppmam_0WJfEAkOyA3_E5DotqOYit9Ou0WkC7rQ2RIl38M75KldtgVx4VeUn8WfbvQFS7Ym8QrpcN462ZObmxmZMS80sDXwOIC5sAQw5bqsrWGt9biohizpUjK3fSCbY58NTh1ZpUSsQfqepc6ca9mwJzh48BERMwscPWJXhxqUoNwBy506D1ChFLpk7YbwqyO7E6-qy52-5oqvXyMg_IXJz_KLrxCI4MEYvvghrgoYpYewziS3G3c3O6dYphAwKvk4USsGYpFpfYE7mFEDDSmG5SRt8lrwF9g1M4X6ZBjb1DWkF3Z7sGKdSdr6Du3WsFQ9sNAqpSR-u4EcHN_kdBHJ5xIt_vPfd3I4MS42yXzRyeKXV8QgmW00DfpS4dZRIAbEKIXBaVLrkE5sF75rFKYkMKQk3YRg2A=w1182-h640-no?authuser=0)
+
+### 17. 
