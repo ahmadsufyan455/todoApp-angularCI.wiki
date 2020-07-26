@@ -24,8 +24,8 @@ ng g c todo
 
 Maka akan tercipta dua buah folder untuk komponen login dan todo.
 
-![todo](/todo/1.png)
-![todo](/todo/2.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/1.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/2.png)
 
 ### 2. Menginstall material desain
 
@@ -283,7 +283,7 @@ export class LoginComponent implements OnInit {
 
 Sekarang tampilan halaman login menjadi seperti ini.
 
-![todo](/todo/3.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/3.png)
 
 Kemudian kita lanjut mengatur tampilan halaman todo, buka `todo.component.html` kemudian tambahkan kode html berikut.
 
@@ -332,7 +332,7 @@ Jangan lupa tambahkan css pada `todo.component.css`
 
 Maka hasilnya akan seperti ini
 
-![todo](/todo/4.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/4.png)
 
 Selanjutnya kita akan membuat dialog untuk menambahkan data / kegiatan. Saya menggunakan komponen dialog material desain.
 
@@ -415,7 +415,7 @@ export class TodoComponent implements OnInit {
 
 Fungsi `buatKegiatan()` berfungsi untuk menampilkan dialog tambah-data yang sudah kita buat, sehingga tampilannya menjadi seperti ini.
 
-![todo](/todo/5.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/5.png)
 
 # Bagian 2 membuat back end (codeigniter 4)
 
@@ -437,7 +437,7 @@ Untuk lebih jelasnya saya pernah membuat video instalasi, bisa diliat pada [Cara
 
 Sebelumnya silahkan buat databasenya terlebih dahulu, disini saya membuat database dengan nama `rest_ci4` lalu di dalamnya saya buat sebuah tabel dengan nama `todo` yang memiliki 4 kolom(id[auto increment], judul, deskripsi, jadwal_selesai) jangan lupa juga untuk isi datanya.
 
-![todo](/todo/6.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/6.png)
 
 Kemudian buka file `.env` dan cari bagian database lalu uncomment dan sesuaikan menjadi seperti ini.
 
@@ -745,7 +745,7 @@ Jangan lupa untuk menjalankan server CI terlebih dahulu dengan perintah `php spa
 
 Kemudian tulisankan `localhost:8080/todo` dengan method GET, maka hasilnya akan seperti ini.
 
-![todo](/todo/7.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/7.png)
 
 Bisa diliat bahwa data sudah bisa kita tampilkan dengan format JSON. Kita juga bisa melakukan create, update, dan delete data dengan mengganti methodnya dan sesuaikan url nya.
 
@@ -763,7 +763,7 @@ Karena kita masih menggunakan local server, maka perlu disediakan web server lok
 
 Kemudian pindahkan projek rest api yang sudah dibuat ke dalam folder `htdocs` di xampp kalian dan ganti namanya menjadi `rest-api` sehingga menjadi seperti ini.
 
-![todo](/todo/8.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/8.png)
 
 Lalu tambahkan module http client ke dalam `app.module.ts`.
 
@@ -846,7 +846,7 @@ fungsi `getData()` kita gunakan untuk mengambil atau membaca data dari api ke ap
 
 Jalankan aplikasi angular dengan perintah `ng s --o` kemudian cek konsole (f12) dan pada menu `network` kemudian `todo` dan seharusnya data sudah berhasil ditampilkan seperti berikut ini.
 
-![todo](/todo/9.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/9.png)
 
 ### 16. Menampilkan data ke user interface
 
@@ -883,4 +883,4 @@ Buka file `todo.component.html` dan sesuaikan kode yang ada menjadi seperti beri
 
 Kita melakukan perulangan di dalam list item tersebut sehingga hasilnya menjadi seperti ini.
 
-![todo](/todo/10.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/10.png)
