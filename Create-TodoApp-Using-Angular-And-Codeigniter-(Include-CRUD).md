@@ -1052,25 +1052,25 @@ Untuk hasilnya seperti berikut.
 
 Halaman login :
 
-![todo](/todo/11.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/11.png)
 
 Ketika login berhasil masuk ke halaman todo yang membuat CRUD :
 
-![todo](/todo/12.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/12.png)
 
 Tambah data :
 
-![todo](/todo/13.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/13.png)
 
-![todo](/todo/14.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/14.png)
 
 Edit data :
 
-![todo](/todo/15.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/15.png)
 
 Hapus data :
 
-![todo](/todo/16.png)
+![todo](https://github.com/ahmadsufyan455/todoApp-angularCI/blob/master/src/assets/16.png)
 
 
 Thanks !!
